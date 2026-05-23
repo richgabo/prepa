@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mapa Curricular</title>
+
+  <!-- Tipografía -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul: #080D26;
+      --azul-mid: #0D2F94;
+      --blanco: #ffffff;
+      --gris-nav: rgba(30, 35, 60, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #87B1FF;
+      color: #111;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 32px 8px;
+      gap: 20px;
+      position: relative;
+    }
+
+    header .logo-link {
+      position: absolute;
+      left: 32px;
+      top: 20px;
+    }
+
+    header img { width: 90px; display: block; }
+
+    .header-text { text-align: center; }
+
+    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--azul);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .header-text h2 {
+      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+      font-weight: 400;
+      color: #444;
+      margin-top: 4px;
+    }
+
+    .header-text h3 {
+      font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+      font-weight: 700;
+      color: var(--azul-mid);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .divider {
+      height: 3px;
+      background: var(--azul-mid);
+      margin: 10px 0 0;
+    }
+
+    #navbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 10px 32px;
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    #navbar-wrapper.scrolled {
+      background: var(--gris-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 24px rgba(8, 13, 38, 0.18);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(89,111,220,0.55) 40%, rgba(60,82,200,0.75) 100%);
+      background-color: rgba(89, 111, 220, 0.65);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      box-shadow: 0 8px 32px rgba(89,111,220,0.45), 0 2px 8px rgba(8,13,38,0.25), inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(0,0,0,0.12);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-pill::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 60%;
+      height: 180%;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-15deg) translateX(-100%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .nav-pill:hover::before {
+      transform: skewX(-15deg) translateX(380%);
+    }
+
+    .nav-pill:hover {
+      box-shadow: 0 12px 40px rgba(89,111,220,0.60), 0 4px 12px rgba(8,13,38,0.30), inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.15);
+      transform: translateY(-1px);
+    }
+
+    .nav-links { display: flex; gap: 6px; }
+
+    .nav-btn {
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--blanco);
+      background: var(--blanco);
+      color: var(--azul);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.15);
+      color: var(--blanco);
+      border-color: rgba(255,255,255,0.8);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn-contacto {
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 2px solid var(--azul);
+      background: var(--azul);
+      color: var(--blanco);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(8,13,38,0.35);
+    }
+
+    .nav-btn-contacto:hover {
+      background: var(--azul-mid);
+      border-color: var(--azul-mid);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(13,47,148,0.45);
+    }
+
+    #navbar-wrapper.scrolled .nav-pill {
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(89,111,220,0.45) 40%, rgba(60,82,200,0.60) 100%);
+    }
+
+    #navbar-wrapper.scrolled .nav-btn-contacto {
+      background: rgba(255,255,255,0.92);
+      color: var(--azul);
+      border-color: rgba(255,255,255,0.92);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .titulo-principal {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .titulo-principal h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--azul);
+      font-size: 2.2rem;
+    }
+
+    .menu-secciones {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .menu-secciones a {
+      text-decoration: none;
+      color: var(--azul-mid);
+      font-weight: bold;
+      margin: 0 10px;
+    }
+
+    .contenedor-semestres {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .tarjeta {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .tarjeta h2 {
+      background: var(--azul-mid);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .tarjeta ul {
+      padding: 20px;
+    }
+
+    .tarjeta li {
+      margin-bottom: 10px;
+    }
+
+    .seccion {
+      margin-bottom: 60px;
+    }
+
+    .seccion-titulo {
+      font-family: 'Playfair Display', serif;
+      color: var(--azul-mid);
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      border-left: 5px solid var(--azul-mid);
+      padding-left: 12px;
+    }
+
+    footer {
+      border-top: 2px solid var(--azul-mid);
+      padding: 20px;
+      text-align: center;
+      font-style: italic;
+      background: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+
+    <a class="logo-link" href="index.html">
+      <img src="IMAGENES/logo.PNG" alt="Logo PREFECO">
+    </a>
+
+    <div class="header-text">
+      <h1>ESCUELA PREPARATORIA FEDERAL POR COOPERACIÓN</h1>
+      <h2>C. P. Gilberto Martínez Gutiérrez</h2>
+      <h3>Tehuacán, Puebla</h3>
+    </div>
+
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- NAVBAR -->
+
+  <div id="navbar-wrapper">
+
+    <nav>
+
+      <div class="nav-pill">
+
+        <div class="nav-links">
+          <a href="index.html" class="nav-btn">Principal</a>
+          <a href="Planteles.html" class="nav-btn">Planteles</a>
+          <a href="curricula.html" class="nav-btn">Mapa Curricular</a>
+          <a href="extras.html" class="nav-btn">Extraescolares</a>
+        </div>
+
+      </div>
+
+      <a href="contacto.html" class="nav-btn-contacto">Contacto</a>
+
+    </nav>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SCRIPT NAVBAR -->
+  <script>
+    const wrapper = document.getElementById('navbar-wrapper');
+    const hero    = document.querySelector('header');
+    function toggleScrolled() {
+      const threshold = hero ? hero.offsetHeight : 60;
+      wrapper.classList.toggle('scrolled', window.scrollY > threshold);
+    }
+    window.addEventListener('scroll', toggleScrolled, { passive: true });
+    toggleScrolled();
+  </script>
+
+  <!-- CONTENIDO -->
+
+  <main>
+
+    <div class="titulo-principal">
+      <h1>Mapa Curricular</h1>
+    </div>
+
+    <div class="menu-secciones">
+      <a href="#tronco">Tronco Común</a>
+      <a href="#capacitaciones">Capacitaciones</a>
+      <a href="#areas">Áreas Propedéuticas</a>
+    </div>
+
+    <!-- TRONCO COMÚN -->
+
+    <section class="seccion" id="tronco">
+
+      <h2 class="seccion-titulo">Componente Básico</h2>
+
+      <div class="contenedor-semestres">
+
+        <div class="tarjeta">
+          <h2>Primer Semestre</h2>
+          <ul>
+            <li>La Materia y Sus Interacciones</li>
+            <li>Ciencias Sociales I</li>
+            <li>Cultura Digital I</li>
+            <li>Pensamiento Matemático I</li>
+            <li>Lengua y Comunicación I</li>
+            <li>Inglés I</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Segundo Semestre</h2>
+          <ul>
+            <li>Conservación de la Energía</li>
+            <li>Ciencias Sociales II</li>
+            <li>Cultura Digital II</li>
+            <li>Pensamiento Matemático II</li>
+            <li>Lengua y Comunicación II</li>
+            <li>Inglés II</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Tercer Semestre</h2>
+          <ul>
+            <li>Ecosistemas</li>
+            <li>Pensamiento Matemático III</li>
+            <li>Lengua y Comunicación III</li>
+            <li>Inglés III</li>
+            <li>Humanidades III</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Cuarto Semestre</h2>
+          <ul>
+            <li>Reacciones Químicas</li>
+            <li>Conciencia Histórica I</li>
+            <li>Taller de Cultura Digital</li>
+            <li>Temas Selectos de Matemáticas</li>
+            <li>Inglés IV</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Quinto Semestre</h2>
+          <ul>
+            <li>La Energía en la Vida Diaria</li>
+            <li>Conciencia Histórica II</li>
+            <li>Formación Socioemocional</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CAPACITACIONES -->
+
+    <section class="seccion" id="capacitaciones">
+
+      <h2 class="seccion-titulo">Capacitaciones para el Trabajo</h2>
+
+      <div class="contenedor-semestres">
+
+        <div class="tarjeta">
+          <h2>TIC</h2>
+          <ul>
+            <li>Gestión de Archivos</li>
+            <li>Hoja de Cálculo</li>
+            <li>Comunidades Virtuales</li>
+            <li>Redes de Cómputo</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Administración</h2>
+          <ul>
+            <li>Proceso Administrativo</li>
+            <li>Mercadotecnia</li>
+            <li>Finanzas</li>
+            <li>Procesos Contables</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Inglés</h2>
+          <ul>
+            <li>Fonética</li>
+            <li>Interpretación</li>
+            <li>Gramática Inglesa</li>
+            <li>Estrategias de Lectura</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ÁREAS -->
+
+    <section class="seccion" id="areas">
+
+      <h2 class="seccion-titulo">Áreas de Formación Propedéutica</h2>
+
+      <div class="contenedor-semestres">
+
+        <div class="tarjeta">
+          <h2>Químico Biológico</h2>
+          <ul>
+            <li>Fenómenos Biológicos</li>
+            <li>Flujo de Materia</li>
+            <li>Salud Integral</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Físico Matemático</h2>
+          <ul>
+            <li>Fenómenos Físicos</li>
+            <li>Dibujo Técnico</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Humanidades y Ciencias Sociales</h2>
+          <ul>
+            <li>Comunicación y Sociedad</li>
+            <li>Psicología</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Económico Administrativo</h2>
+          <ul>
+            <li>Derecho y Sociedad</li>
+            <li>Economía</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    &copy; 2026. Derechos reservados.<br>
+    Elaborado por: Lopez Lopez Ricardo Gabriel &nbsp;|&nbsp;
+    Matrícula: 23521090830323 &nbsp;|&nbsp; Grupo: QB-A &nbsp;|&nbsp; Plantel: PREFECO 2/83
+  </footer>
+
+</body>
+</html>

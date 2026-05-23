@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<title> Contacto</title>
+		<meta charset="utf-8">
+	</head>
+  <!-- Tipografía: Playfair Display (display, como en la imagen) + Lato (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul: #080D26;
+      --azul-mid: #0D2F94;
+      --blanco: #ffffff;
+      --gris-nav: rgba(30, 35, 60, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #87B1FF;
+      color: #111;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 32px 8px;
+      gap: 20px;
+      position: relative;
+    }
+
+    header .logo-link {
+      position: absolute;
+      left: 32px;
+      top: 20px;
+    }
+
+    header img { width: 90px; display: block; }
+
+    .header-text { text-align: center; }
+
+    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--azul);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .header-text h2 {
+      font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+      font-weight: 400;
+      color: #444;
+      margin-top: 4px;
+    }
+
+    .header-text h3 {
+      font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+      font-weight: 700;
+      color: var(--azul-mid);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .divider {
+      height: 3px;
+      background: var(--azul-mid);
+      margin: 10px 0 0;
+    }
+
+    #navbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 10px 32px;
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    #navbar-wrapper.scrolled {
+      background: var(--gris-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 24px rgba(8, 13, 38, 0.18);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(89,111,220,0.55) 40%, rgba(60,82,200,0.75) 100%);
+      background-color: rgba(89, 111, 220, 0.65);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      box-shadow: 0 8px 32px rgba(89,111,220,0.45), 0 2px 8px rgba(8,13,38,0.25), inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(0,0,0,0.12);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-pill::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -20%;
+      width: 60%;
+      height: 180%;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-15deg) translateX(-100%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .nav-pill:hover::before {
+      transform: skewX(-15deg) translateX(380%);
+    }
+
+    .nav-pill:hover {
+      box-shadow: 0 12px 40px rgba(89,111,220,0.60), 0 4px 12px rgba(8,13,38,0.30), inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.15);
+      transform: translateY(-1px);
+    }
+
+    .nav-links { display: flex; gap: 6px; }
+
+    .nav-btn {
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--blanco);
+      background: var(--blanco);
+      color: var(--azul);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.15);
+      color: var(--blanco);
+      border-color: rgba(255,255,255,0.8);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn-contacto {
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 2px solid var(--azul);
+      background: var(--azul);
+      color: var(--blanco);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(8,13,38,0.35);
+    }
+
+    .nav-btn-contacto:hover {
+      background: var(--azul-mid);
+      border-color: var(--azul-mid);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(13,47,148,0.45);
+    }
+
+    #navbar-wrapper.scrolled .nav-pill {
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(89,111,220,0.45) 40%, rgba(60,82,200,0.60) 100%);
+    }
+
+    #navbar-wrapper.scrolled .nav-btn-contacto {
+      background: rgba(255,255,255,0.92);
+      color: var(--azul);
+      border-color: rgba(255,255,255,0.92);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 36px auto 40px;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--azul-mid);
+      margin-bottom: 18px;
+      border-left: 4px solid var(--azul-mid);
+      padding-left: 12px;
+    }
+
+    fieldset {
+      border: 2px solid var(--azul-mid);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    legend {
+      color: var(--azul);
+      font-weight: 700;
+      padding: 0 10px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      color: var(--azul);
+      font-weight: 500;
+    }
+
+    input[type="text"], input[type="password"], input[type="email"], input[type="date"], input[type="file"], textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid var(--azul-mid);
+      border-radius: 5px;
+      font-family: 'Lato', sans-serif;
+      box-sizing: border-box;
+    }
+
+    input[type="submit"], input[type="reset"] {
+      background: var(--azul-mid);
+      color: var(--blanco);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+      margin-top: 20px;
+      margin-right: 10px;
+    }
+
+    input[type="submit"]:hover, input[type="reset"]:hover {
+      background: var(--azul);
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    footer {
+      border-top: 2px solid var(--azul-mid);
+      padding: 18px 32px;
+      font-size: 0.8rem;
+      color: #555;
+      font-style: italic;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── ENCABEZADO ─────────────────────────────────────────── -->
+  <header>
+    <a class="logo-link" href="index.html">
+      <img src="IMAGENES/logo.PNG" alt="Logo PREFECO">
+    </a>
+    <div class="header-text">
+      <h1>ESCUELA PREPARATORIA FEDERAL POR COOPERACIÓN</h1>
+      <h2>C. P. Gilberto Martínez Gutiérrez</h2>
+      <h3>Tehuacán, Puebla</h3>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- ── NAVBAR STICKY ──────────────────────────────────────── -->
+  <div id="navbar-wrapper">
+    <nav>
+      <div class="nav-pill">
+        <div class="nav-links">
+          <a href="index.html"          class="nav-btn">Principal</a>
+          <a href="Planteles.html"      class="nav-btn">Planteles</a>
+          <a href="curricula.html"      class="nav-btn">Mapa Curricular</a>
+          <a href="extras.html" class="nav-btn">Extraescolares</a>
+        </div>
+      </div>
+      <a href="contacto.html" class="nav-btn-contacto">Contacto</a>
+    </nav>
+  </div>
+				<!--formulario-->
+					<Fieldset>
+         	<Legend> Datos personales </legend>
+	
+<label > Nombre: </label >
+	<input type="Text" id="nombre" name="nombre" placeholder=" Ingrese su nombre" >
+	<br><br>
+	<label> Contraseña: </label>
+	<input type="password" id="pass" name="clave">
+	<br><br>
+	<label> E-mail: </label>
+	<input type="email" id="correo" name="correo" placeholder="Correo Obligatorio" required>
+	<br><br>
+	<label> Fecha de nacimiento: </label>
+	<input type="date" id="fecha" name="fecha">
+	<br><br>
+	<label> Archivo a subir: </label>
+	<input type="file" id="Fichero" name="archivo">
+	<br><br>
+	<label> Déjanos tu comentario: </label> <br>				
+	<textarea id="describir" cols="50" Rows="10"> </textarea>
+     </fieldset>
+     <br><br>
+			
+     <fieldset>
+<legend>Nivel Máximo de estudios</legend>
+				
+	<input type="radio" id="prima" name="primaria" value="Primaria">
+	<label>Primaria </label>
+	<br>
+	<input type="radio" id="secu" name="Secundaria" value="secundaria">
+	<label>Secundaria </label>
+	<br>
+	<input type="radio" id="prepa" name="preparatoria" value="Bachillerato">
+	<label>Bachillerato </label>
+	<br><br>
+	<label>Otros estudios: </label> <br>	
+	<select id="superior" >
+		<option value ="dip">Diplomado </option >
+		<option value ="mae">Maestría </option>
+		<option value ="doc">Doctorado </option>
+		<option value ="cur">Curso de actualizaciòn </option>
+	</select>
+     </fieldset>
+     <br>
+
+     <fieldset>
+	<legend>Hobbies</legend>
+	<input type="checkbox" id="leer" name="lectura" value="leer">
+	<label>Lectura: </label>
+	<br>
+	<input type="checkbox" id="Bailar" name="Baile" value="Bailar">
+	<label>Baile: </label>
+	<br>
+	<input type="checkbox" id="Cantar" name="Canto" value="Cantar">
+	<label>Canto: </label>
+	<br>
+     </fieldset>
+
+	<br>
+	<input type="submit" value="Enviar" >
+	<input type="reset" value="Borrar" >
+
+			
+			
+			
+			<hr align="center" width="100%" size="2" color="#0D2F94" noshade>
+			<p align="left">
+			<font color="#0000cc" size"2" face="Verdana">
+			<i>
+		 &copy; 2026. Derechos reservados. <br>
+			Elaborado por: Lopez Lopez Ricardo Gabriel &nbsp;|&nbsp;
+    Matrícula: 23521090830323 &nbsp;|&nbsp; Grupo: QB-A &nbsp;|&nbsp; Plantel: PREFECO 2/83
+			</i>
+			</font>
+			</p>
+
+  <!-- ── SCRIPT NAVBAR ──────────────────────────────────── -->
+  <script>
+    const wrapper = document.getElementById('navbar-wrapper');
+    const hero    = document.querySelector('header');
+    function toggleScrolled() {
+      const threshold = hero ? hero.offsetHeight : 60;
+      wrapper.classList.toggle('scrolled', window.scrollY > threshold);
+    }
+    window.addEventListener('scroll', toggleScrolled, { passive: true });
+    toggleScrolled();
+  </script>
+
+		</Body>
+</html>
